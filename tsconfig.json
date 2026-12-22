@@ -1,0 +1,48 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "jsx": "react-jsx",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "paths": {
+      "@shared": ["./packages/shared/src/index.ts"],
+      "@navigation": ["./packages/navigation/src/index.ts"],
+      "@browser-core": ["./packages/browser-core/src/index.ts"],
+      "@storage": ["./packages/storage/src/index.ts"],
+      "@history": ["./packages/history/src/index.ts"],
+      "@bookmarks": ["./packages/bookmarks/src/index.ts"],
+      "@settings": ["./packages/settings/src/index.ts"],
+      "@sync": ["./packages/sync/src/index.ts"],
+      "@profiles": ["./packages/profiles/src/index.ts"],
+      "@library": ["./packages/library/src/index.ts"],
+      "@privacy": ["./packages/privacy/src/index.ts"],
+      "@passwords": ["./packages/passwords/src/index.ts"],
+      "@extensions": ["./packages/extensions/src/index.ts"],
+      "@ai-local": ["./packages/ai-local/src/index.ts"]
+    },
+    "types": ["node", "vite/client"]
+  },
+  "include": [
+    "apps/**/*.ts",
+    "apps/**/*.tsx",
+    "packages/**/*.ts",
+    "tests/unit/**/*.ts",
+    "tests/e2e/**/*.ts",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "playwright.config.ts"
+  ]
+}

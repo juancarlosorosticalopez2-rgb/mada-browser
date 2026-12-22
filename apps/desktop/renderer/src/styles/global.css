@@ -1,0 +1,123 @@
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('../assets/fonts/SpaceGrotesk-Variable.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #080b10;
+  --bg-elevated: #0e131b;
+  --surface: #121923;
+  --surface-hover: #19222e;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.3);
+  --text: #e8eef5;
+  --text-muted: #93a1b3;
+  --cyan: #22d3ee;
+  --violet: #8b5cf6;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --on-accent: #041014;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  --glow-cyan: rgba(34, 211, 238, 0.22);
+  --glow-violet: rgba(139, 92, 246, 0.16);
+  --toolbar-height: 56px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f3f6fa;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-hover: #eef2f8;
+  --border: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.24);
+  --text: #0b1220;
+  --text-muted: #56657a;
+  --cyan: #0e7490;
+  --violet: #6d28d9;
+  --danger: #dc2626;
+  --warning: #b45309;
+  --on-accent: #ffffff;
+  --shadow: 0 18px 50px rgba(15, 23, 42, 0.12);
+  --glow-cyan: rgba(14, 116, 144, 0.16);
+  --glow-violet: rgba(109, 40, 217, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+kbd {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--glow-cyan);
+  color: var(--text);
+}
+
+kbd {
+  padding: 1px 5px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--surface);
+  font-size: 0.92em;
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

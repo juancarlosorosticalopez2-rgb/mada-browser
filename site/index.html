@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MADA · Descargas</title>
+    <meta
+      name="description"
+      content="Descargas de MADA, navegador web de código abierto, multiplataforma y centrado en la privacidad. Paquetes para Linux x64; Windows y macOS en preparación."
+    />
+    <meta name="theme-color" content="#12141a" />
+    <meta property="og:title" content="MADA · Descargas" />
+    <meta
+      property="og:description"
+      content="Navegador web de código abierto y centrado en la privacidad. Descarga MADA para Linux x64; Windows y macOS se compilarán en CI."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="assets/mada-logo.jpg" type="image/jpeg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#descargas">Saltar a las descargas</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#inicio" aria-label="MADA, volver al inicio">
+          <img src="assets/mada-logo-white.png" alt="" width="36" height="36" />
+          <span>MADA</span>
+        </a>
+        <nav aria-label="Navegación principal">
+          <a href="#descargas">Descargas</a>
+          <a href="#notas">Notas</a>
+          <a href="https://github.com/juancarlosorosticalopez2-rgb/mada-browser" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <p class="eyebrow">Navegador de escritorio · Código abierto</p>
+        <h1 id="hero-title">MADA</h1>
+        <p class="tagline">Un ojo sobre la web que respeta tu privacidad.</p>
+        <p class="lede">
+          Navegador web multiplataforma construido con Electron, Chromium, React y TypeScript.
+          Sin telemetría ni analítica, con el contenido remoto aislado y permisos denegados por defecto.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#descargas">Ver descargas</a>
+          <a class="button ghost" href="https://github.com/juancarlosorosticalopez2-rgb/mada-browser" rel="noopener">
+            Código fuente
+          </a>
+        </div>
+        <p class="hero-note">MVP 0.3.0 · Linux x64 disponible · Windows y macOS en preparación</p>
+      </section>
+
+      <section id="descargas" class="wrap section" aria-labelledby="descargas-title">
+        <h2 id="descargas-title">Descargas</h2>
+        <p class="section-lede">
+          Paquetes de la versión <strong>v0.3.0-mvp</strong>. Linux x64 está disponible ahora;
+          Windows y macOS se compilarán en CI cuando la configuración esté verificada.
+        </p>
+
+        <div class="cards">
+          <article class="card card-available" aria-labelledby="linux-title">
+            <div class="card-head">
+              <div class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="12" rx="2" />
+                  <path d="M8 20h8M12 16v4" />
+                </svg>
+              </div>
+              <div>
+                <h3 id="linux-title">Linux <span class="arch">x64</span></h3>
+                <p class="status available"><span class="dot" aria-hidden="true"></span>Disponible</p>
+              </div>
+            </div>
+            <ul class="download-list" aria-label="Paquetes para Linux x64">
+              <li>
+                <a href="https://github.com/juancarlosorosticalopez2-rgb/mada-browser/releases/download/v0.3.0-mvp/MADA-0.3.0-x64.AppImage">
+                  <span class="file-type">AppImage</span>
+                  <span class="file-name">MADA-0.3.0-x64.AppImage</span>
+                  <span class="file-meta">≈ 124 MB · portable</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/juancarlosorosticalopez2-rgb/mada-browser/releases/download/v0.3.0-mvp/mada_0.3.0_amd64.deb">
+                  <span class="file-type">DEB</span>
+                  <span class="file-name">mada_0.3.0_amd64.deb</span>
+                  <span class="file-meta">≈ 96 MB · Debian/Ubuntu</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/juancarlosorosticalopez2-rgb/mada-browser/releases/download/v0.3.0-mvp/MADA-linux-x64-0.3.0.zip">
+                  <span class="file-type">ZIP</span>
+                  <span class="file-name">MADA-linux-x64-0.3.0.zip</span>
+                  <span class="file-meta">≈ 123 MB · carpeta portable</span>
+                </a>
+              </li>
+            </ul>
+            <p class="card-foot">
+              Sin firma de código. En algunos escritorios puede que tengas que dar permiso de
+              ejecución (<code>chmod +x</code>) al AppImage.
+            </p>
+          </article>
+
+          <article class="card card-pending" aria-labelledby="windows-title">
+            <div class="card-head">
+              <div class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 5.5 10 4.5v6.8H3zM11.5 4.3 21 3v8.3h-9.5zM3 12.7h7v6.8l-7-1zM11.5 12.7H21V21l-9.5-1.3z" />
+                </svg>
+              </div>
+              <div>
+                <h3 id="windows-title">Windows <span class="arch">x64</span></h3>
+                <p class="status pending"><span class="dot" aria-hidden="true"></span>En preparación</p>
+              </div>
+            </div>
+            <p>
+              El instalador ya se compila en CI (GitHub Actions) sobre Windows, sin necesidad de
+              una máquina Windows local. Falta verificarlo en un Windows real antes de publicarlo:
+              todavía no hay fecha. Cuando esté listo aparecerá en esta página.
+            </p>
+            <p class="card-foot">
+              Será un binario <strong>sin firma de código</strong>, así que SmartScreen mostrará
+              una advertencia que tendrás que revisar manualmente.
+            </p>
+          </article>
+
+          <article class="card card-pending" aria-labelledby="macos-title">
+            <div class="card-head">
+              <div class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16.5 12.5c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.9-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.9zM14.2 5.6c.6-.8 1.1-1.9 1-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2-.5 2.7-1.3z" />
+                </svg>
+              </div>
+              <div>
+                <h3 id="macos-title">macOS <span class="arch">arm64 · Apple Silicon</span></h3>
+                <p class="status pending"><span class="dot" aria-hidden="true"></span>En preparación</p>
+              </div>
+            </div>
+            <p>
+              El DMG y el ZIP ya se compilan en CI (GitHub Actions) sobre macOS arm64. Falta
+              probarlos en un Mac real y añadir la variante Intel: todavía no hay fecha de
+              publicación.
+            </p>
+            <p class="card-foot">
+              Será un binario <strong>sin firma de código ni notarización</strong>: Gatekeeper
+              pedirá confirmación para abrirlo.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="notas" class="wrap section" aria-labelledby="notas-title">
+        <h2 id="notas-title">Notas de esta versión</h2>
+        <div class="notes">
+          <div class="note">
+            <h3>Es un MVP</h3>
+            <p>
+              MADA 0.3.0 es una versión preliminar y <strong>todavía no es un navegador
+              completo</strong>. La navegación básica, las pestañas, los perfiles, el bloqueo de
+              rastreadores, la bóveda de contraseñas y la IA local opcional ya funcionan; las
+              extensiones y el autocompletado de contraseñas siguen incompletos.
+            </p>
+          </div>
+          <div class="note">
+            <h3>Limitaciones conocidas</h3>
+            <ul>
+              <li>Paquetes sin firma de código ni notarización.</li>
+              <li>Linux x64 probado; Windows y macOS aún no se han probado.</li>
+              <li>La IA local requiere <a href="https://ollama.com" rel="noopener">Ollama</a> en ejecución.</li>
+              <li>Compatibilidad de extensiones parcial por diseño de Electron.</li>
+            </ul>
+          </div>
+          <div class="note">
+            <h3>Código y licencia</h3>
+            <p>
+              MADA se distribuye bajo la licencia
+              <a href="https://github.com/juancarlosorosticalopez2-rgb/mada-browser/blob/main/LICENSE" rel="noopener">GPL-3.0-or-later</a>.
+              El código fuente está en
+              <a href="https://github.com/juancarlosorosticalopez2-rgb/mada-browser" rel="noopener">GitHub</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>MADA · Navegador web de código abierto · GPL-3.0-or-later</p>
+        <p>
+          <a href="https://github.com/juancarlosorosticalopez2-rgb/mada-browser" rel="noopener">Repositorio</a>
+          ·
+          <a href="https://github.com/juancarlosorosticalopez2-rgb/mada-browser/releases" rel="noopener">Releases</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

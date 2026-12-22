@@ -1,0 +1,109 @@
+name: Build
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Compilar (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar herramientas del sistema (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            rpm fakeroot squashfs-tools dpkg-dev zip
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      # rpmbuild >= 4.20 ejecuta %install en BUILD/<nombre>-<versión>-build,
+      # mientras que electron-installer-redhat copia la app a BUILD/usr.
+      # El spec generado asume que «usr» está en el directorio actual; se
+      # parchea para aceptar las dos disposiciones.
+      - name: Workaround de empaquetado RPM
+        if: runner.os == 'Linux'
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const file = "node_modules/electron-installer-redhat/resources/spec.ejs";
+            const source = fs.readFileSync(file, "utf8");
+            const needle = " usr/* %{buildroot}/usr/";
+            const replacement = " $( [ -d usr ] && echo usr || echo ../usr )/* %{buildroot}/usr/";
+            if (!source.includes(needle)) {
+              throw new Error("No se pudo aplicar el workaround de RPM");
+            }
+            fs.writeFileSync(file, source.replace(needle, replacement));
+          '
+
+      - name: Compilar la aplicación
+        run: npm run build
+
+      - name: Empaquetar con Electron Forge
+        run: npx electron-forge make
+        env:
+          # Binarios sin firma de código: no hay certificados en CI.
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+      - name: Subir artefactos
+        uses: actions/upload-artifact@v4
+        with:
+          name: mada-${{ matrix.os }}
+          path: out/make/**
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: Adjuntar paquetes a la release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Descargar artefactos
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Publicar en la release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find artifacts -type f -print0)
+          printf 'Paquetes a publicar:\n'
+          printf '  %s\n' "${files[@]}"
+          if ! gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "$GITHUB_REF_NAME" \
+              --generate-notes
+          fi
+          gh release upload "$GITHUB_REF_NAME" "${files[@]}" \
+            --repo "$GITHUB_REPOSITORY" \
+            --clobber
